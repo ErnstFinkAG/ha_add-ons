@@ -1,6 +1,9 @@
 WH65LP RS485 to MQTT Bridge - Change Log
 ========================================
 
+## 1.2.8 - 2026-12-28
+- `log_level: debug` now also logs the raw bytes (hex) of every valid frame, after the 0x00 bytes of the gateway are removed. This helps to find wrong values that pass the checksums, for example a wrong pressure.
+
 ## 1.2.7 - 2026-10-28
 - Fix the timeouts: the RS485 gateway inserts a 0x00 after every 0xFA byte, so every frame that contained 0xFA (for example at 10.6 °C) failed the CRC and was dropped, for as long as that value stayed the same. The inserted bytes are now removed from the stream as it arrives, before frames are parsed.
 - New option `fa_escape` (default on). Turn it off if your gateway does not insert 0x00 after 0xFA.
