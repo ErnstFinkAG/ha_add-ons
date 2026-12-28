@@ -247,6 +247,7 @@ def extract_wh65lp_payloads(buffer: bytearray, stats: Optional[Dict[str, int]] =
             consumed = WH65LP_CORE_LEN
             stats["no_pressure"] += 1
             logging.debug(f"Frame without valid pressure block: {payload.hex(' ')}")
+        logging.debug(f"Valid frame {payload[:consumed].hex(' ')}")
         yield decoded
         del buffer[:consumed]
 
